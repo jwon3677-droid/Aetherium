@@ -200,9 +200,9 @@ function Library:CreateWindow(cfg)
         end)
     end
     Label({ Text = cfg.User or LocalPlayer.Name, Size = UDim2.fromOffset(115, 14), Position = UDim2.fromOffset(50, 460), Parent = main })
-    local till = Label({ Text = "Till:", TextColor3 = Theme.TextDisabled, Size = UDim2.fromOffset(25, 14), Position = UDim2.fromOffset(50, 475), Parent = main })
-    till.Size = UDim2.fromOffset(till.TextBounds.X + 4, 14)
-    Label({ Text = cfg.Till or "Lifetime", TextColor3 = Theme.Accent, Size = UDim2.fromOffset(90, 14),
+    local Key = Label({ Text = "Key:", TextColor3 = Theme.TextDisabled, Size = UDim2.fromOffset(25, 14), Position = UDim2.fromOffset(50, 475), Parent = main })
+    Key.Size = UDim2.fromOffset(Key.TextBounds.X + 4, 14)
+    Label({ Text = cfg.Key or "Lifetime", TextColor3 = Theme.Accent, Size = UDim2.fromOffset(90, 14),
         Position = UDim2.fromOffset(50 + 26, 475), Parent = main })
 
     local tabList = New("Frame", {
@@ -736,7 +736,7 @@ end
 local Window = Library:CreateWindow({
     Title = "Aetherium.",
     User  = "Inter",
-    Till  = "Key: Lifetime",
+    Key  = "Lifetime",
     OnSave = function(flags) print("[Neverlose] saved", flags) end,
 })
 
