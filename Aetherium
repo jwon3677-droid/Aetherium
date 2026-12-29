@@ -200,9 +200,9 @@ function Library:CreateWindow(cfg)
         end)
     end
     Label({ Text = cfg.User or LocalPlayer.Name, Size = UDim2.fromOffset(115, 14), Position = UDim2.fromOffset(50, 460), Parent = main })
-    local  = Label({ Text = ":", TextColor3 = Theme.TextDisabled, Size = UDim2.fromOffset(25, 14), Position = UDim2.fromOffset(50, 475), Parent = main })
-    .Size = UDim2.fromOffset(.TextBounds.X + 4, 14)
-    Label({ Text = cfg. or "Lifetime", TextColor3 = Theme.Accent, Size = UDim2.fromOffset(90, 14),
+    local till = Label({ Text = "Till:", TextColor3 = Theme.TextDisabled, Size = UDim2.fromOffset(25, 14), Position = UDim2.fromOffset(50, 475), Parent = main })
+    till.Size = UDim2.fromOffset(till.TextBounds.X + 4, 14)
+    Label({ Text = cfg.Till or "Lifetime", TextColor3 = Theme.Accent, Size = UDim2.fromOffset(90, 14),
         Position = UDim2.fromOffset(50 + 26, 475), Parent = main })
 
     local tabList = New("Frame", {
@@ -260,7 +260,7 @@ function Library:CreateWindow(cfg)
     end
 
     UserInputService.InputBegan:Connect(function(input, gp)
-        if not gp and input.Code == Library.Toggle then
+        if not gp and input.KeyCode == Library.ToggleKey then
             main.Visible = not main.Visible
             Tween(blur, 0.3, { Size = main.Visible and (cfg.Blur or 12) or 0 })
         end
@@ -588,7 +588,7 @@ function Library:CreateWindow(cfg)
                         ZIndex = 61, Size = UDim2.fromOffset(164, 8), Position = UDim2.fromOffset(8, 178),
                         BackgroundColor3 = Color3.new(1, 1, 1), AutoButtonColor = false, Image = "", Parent = pop,
                     }, { Corner(4), New("UIGradient", { Color = ColorSequence.new({
-                        ColorSequencepoint.new(0, Color3.fromHSV(0, 1, 1)), ColorSequencepoint.new(1 / 6, Color3.fromHSV(1 / 6, 1, 1)),
+                        ColorSequenceKeypoint.new(0, Color3.fromHSV(0, 1, 1)), ColorSequenceKeypoint.new(1 / 6, Color3.fromHSV(1 / 6, 1, 1)),
                         ColorSequenceKeypoint.new(2 / 6, Color3.fromHSV(2 / 6, 1, 1)), ColorSequenceKeypoint.new(3 / 6, Color3.fromHSV(3 / 6, 1, 1)),
                         ColorSequenceKeypoint.new(4 / 6, Color3.fromHSV(4 / 6, 1, 1)), ColorSequenceKeypoint.new(5 / 6, Color3.fromHSV(5 / 6, 1, 1)),
                         ColorSequenceKeypoint.new(1, Color3.fromHSV(1, 1, 1)) }) }) })
@@ -735,8 +735,8 @@ end
 
 local Window = Library:CreateWindow({
     Title = "Aetherium.",
-    User  = "Inter",
-    Key  = "Lifetime",
+    User  = "respite",
+    Till  = "Lifetime",
     OnSave = function(flags) print("[Neverlose] saved", flags) end,
 })
 
